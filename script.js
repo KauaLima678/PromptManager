@@ -52,8 +52,8 @@ function attachAllEditableHandlers() {
 }
 
 function openAside() {
-  elements.sidebar.classList.add('open')
-  elements.sidebar.classList.remove('collapsed')
+  elements.sidebar.classList.add("open")
+  elements.sidebar.classList.remove("collapsed")
 }
 
 function closeAside() {
@@ -165,7 +165,7 @@ elements.btnSave.addEventListener("click", save)
 elements.btnNew.addEventListener("click", newPrompt)
 elements.btnCopy.addEventListener("click", copySeleceted)
 elements.btnOpen.addEventListener("click", function () {
-  elements.sidebar.classList.toggle('open')
+  elements.sidebar.classList.toggle("open")
 })
 elements.btnCollapse.addEventListener("click", () => {
   elements.sidebar.classList.toggle("open")
@@ -195,7 +195,7 @@ elements.list.addEventListener("click", function (event) {
 
   if (prompt) {
     elements.promptTitle.textContent = prompt.title
-    elements.promptContent.textContent = prompt.content
+    elements.promptContent.innerHTML = prompt.content
     updateAllEditableStates()
   }
 })
@@ -204,8 +204,8 @@ function init() {
   load()
   renderList()
   attachAllEditableHandlers()
-  elements.sidebar.classList.remove('open')
-  elements.sidebar.classList.remove('collapsed')
+  elements.sidebar.classList.remove("open")
+  elements.sidebar.classList.remove("collapsed")
   elements.btnOpen.addEventListener("click", openAside)
   elements.btnCollapse.addEventListener("click", closeAside)
 }

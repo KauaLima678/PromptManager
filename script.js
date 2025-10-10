@@ -114,11 +114,12 @@ function load() {
 
 function createPromptItem(prompt) {
   const temp = document.createElement("div")
+  temp.innerHTML = prompt.content
   return `
     <li class="prompt-item" data-id="${prompt.id}" data-action="select">
   <div class="prompt-item-info">
     <span class="prompt-item-title">${prompt.title}</span>
-    <span class="prompt-item-description">${prompt.content}</span>
+    <span class="prompt-item-description">${temp.textContent}</span>
   </div>
   <button class="btn-icon" title="Remover" data-action="remove">
     <img src="./assets/assets/remove.svg" alt="Remover" class="icon icon-trash"/>
